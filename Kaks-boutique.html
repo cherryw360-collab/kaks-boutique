@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaks-Boutique — PNG's Online Fashion Order Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#f4b8c8;--rose-dark:#c2607c;--rose-deep:#7a2c45;
+  --cream:#fdf7f2;--warm:#f9ede4;--gold:#c9924e;
+  --text:#2a1a1f;--muted:#7a6168;--border:#e8d5dc;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+
+/* NAV */
+nav{background:var(--cream);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--rose-deep);letter-spacing:1px;display:flex;align-items:center;gap:0.5rem}
+.nav-logo span{color:var(--gold);font-style:italic}
+.nav-logo-icon{width:36px;height:36px;background:var(--rose-deep);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.88rem;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--rose-dark)}
+.nav-right{display:flex;align-items:center;gap:0.75rem}
+.nav-wa{background:#25D366;color:#fff;border:none;padding:0.45rem 1rem;border-radius:40px;font-size:0.82rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;display:flex;align-items:center;gap:0.3rem}
+.nav-cta{background:var(--rose-deep);color:#fff;border:none;padding:0.55rem 1.3rem;border-radius:40px;font-size:0.85rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s}
+.nav-cta:hover{background:var(--rose-dark)}
+.nav-mobile-toggle{display:none;background:none;border:none;cursor:pointer;font-size:1.4rem;color:var(--rose-deep)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#fdf0f4 0%,#faeee8 50%,#f9e8f0 100%);padding:4.5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:rgba(244,184,200,0.2)}
+.hero::after{content:'';position:absolute;bottom:-40px;left:-40px;width:220px;height:220px;border-radius:50%;background:rgba(201,146,78,0.1)}
+.hero-logo-wrap{margin-bottom:1.5rem;position:relative;z-index:1}
+.hero-logo{display:inline-flex;align-items:center;gap:0.75rem;background:#fff;border:1.5px solid var(--border);border-radius:60px;padding:0.5rem 1.2rem 0.5rem 0.5rem}
+.hero-logo-circle{width:48px;height:48px;background:var(--rose-deep);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic}
+.hero-logo-text{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--rose-deep)}
+.hero-logo-text span{color:var(--gold);font-style:italic}
+.hero-tag{display:inline-block;background:var(--rose);color:var(--rose-deep);font-size:0.78rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;padding:0.35rem 1rem;border-radius:40px;margin-bottom:1rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.5rem);color:var(--rose-deep);line-height:1.15;margin-bottom:0.8rem;position:relative;z-index:1}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:var(--muted);font-size:1rem;max-width:560px;margin:0 auto 1.5rem;line-height:1.7;position:relative;z-index:1}
+.source-badges{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;position:relative;z-index:1}
+.source-badge{background:#fff;border:1.5px solid var(--border);border-radius:40px;padding:0.4rem 1.1rem;font-size:0.85rem;font-weight:500;color:var(--text);display:flex;align-items:center;gap:0.4rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.btn-primary{background:var(--rose-deep);color:#fff;border:none;padding:0.75rem 2rem;border-radius:40px;font-size:0.95rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:var(--rose-dark);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--rose-deep);border:1.5px solid var(--rose-deep);padding:0.75rem 2rem;border-radius:40px;font-size:0.95rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-block}
+.btn-outline:hover{background:var(--warm)}
+
+/* HOW IT WORKS */
+.how-section{background:#fff;padding:3rem 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.how-inner{max-width:900px;margin:0 auto;text-align:center}
+.how-inner h2{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--rose-deep);margin-bottom:0.4rem}
+.how-inner p{color:var(--muted);font-size:0.9rem;margin-bottom:2rem}
+.how-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem}
+.how-step{text-align:center;padding:1.2rem}
+.how-step .how-icon{font-size:2rem;margin-bottom:0.6rem}
+.how-step h3{font-size:0.95rem;font-weight:600;color:var(--rose-deep);margin-bottom:0.3rem}
+.how-step p{font-size:0.82rem;color:var(--muted);line-height:1.5}
+
+/* DEPT */
+.dept-section{padding:3rem 2rem;max-width:1100px;margin:0 auto}
+.section-head{text-align:center;margin-bottom:2rem}
+.section-head h2{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--rose-deep);margin-bottom:0.4rem}
+.section-head p{color:var(--muted);font-size:0.93rem}
+.dept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.2rem;margin-bottom:2rem}
+.dept-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:1.4rem 1rem;text-align:center;cursor:pointer;transition:all 0.2s;position:relative}
+.dept-card:hover,.dept-card.active{border-color:var(--rose-dark);background:var(--warm);transform:translateY(-3px);box-shadow:0 6px 20px rgba(122,44,69,0.1)}
+.dept-card.active{border-width:2px;border-color:var(--rose-deep)}
+.dept-icon{font-size:2.2rem;margin-bottom:0.5rem;display:block}
+.dept-card h3{font-size:0.92rem;font-weight:500;color:var(--text);margin-bottom:0.15rem}
+.dept-card p{font-size:0.76rem;color:var(--muted)}
+.dept-active-badge{position:absolute;top:8px;right:8px;background:var(--rose-deep);color:#fff;font-size:0.62rem;padding:0.15rem 0.45rem;border-radius:20px;display:none}
+.dept-card.active .dept-active-badge{display:block}
+
+/* PRODUCTS */
+.products-section{background:var(--warm);padding:2rem 0}
+.products-inner{max-width:1100px;margin:0 auto;padding:0 2rem}
+.prod-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+.prod-header h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--rose-deep)}
+.prod-filters{display:flex;gap:0.5rem;flex-wrap:wrap}
+.filter-pill{background:#fff;border:1px solid var(--border);border-radius:40px;padding:0.32rem 0.85rem;font-size:0.78rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all 0.2s}
+.filter-pill.active,.filter-pill:hover{background:var(--rose-deep);color:#fff;border-color:var(--rose-deep)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem}
+.product-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;cursor:pointer}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(122,44,69,0.12)}
+.product-img{width:100%;height:180px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative}
+.product-badge{position:absolute;top:8px;left:8px;background:var(--rose-deep);color:#fff;font-size:0.66rem;font-weight:500;padding:0.18rem 0.5rem;border-radius:20px}
+.source-tag{position:absolute;top:8px;right:8px;font-size:0.66rem;font-weight:700;padding:0.18rem 0.5rem;border-radius:20px}
+.source-shein{background:#ff6b9d;color:#fff}
+.source-lazada{background:#0f146d;color:#fff}
+.product-info{padding:0.9rem}
+.product-info h3{font-size:0.87rem;font-weight:500;margin-bottom:0.25rem;color:var(--text)}
+.price{font-family:'Playfair Display',serif;color:var(--rose-dark);font-size:1rem;font-weight:600}
+.price-usd{font-size:0.73rem;color:var(--muted)}
+.view-link{display:inline-block;font-size:0.75rem;color:var(--rose-dark);text-decoration:none;margin-top:0.2rem;font-weight:500}
+.view-link:hover{text-decoration:underline}
+.order-btn{width:100%;margin-top:0.65rem;background:var(--rose);color:var(--rose-deep);border:none;padding:0.5rem;border-radius:8px;font-size:0.85rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s}
+.order-btn:hover{background:var(--rose-dark);color:#fff}
+
+/* FEE */
+.fee-wrap{padding:2.5rem 2rem;max-width:1100px;margin:0 auto}
+.fee-box{background:#fff;border:1px solid var(--border);border-radius:20px;padding:2rem}
+.fee-box h3{font-family:'Playfair Display',serif;color:var(--rose-deep);font-size:1.3rem;margin-bottom:0.4rem}
+.fee-box>p{color:var(--muted);font-size:0.88rem;margin-bottom:1.2rem}
+.fee-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.fee-card{background:var(--warm);border:1.5px solid var(--border);border-radius:14px;padding:1.2rem;text-align:center}
+.fee-card.best{border-color:var(--rose-dark);background:#fff0f4}
+.fee-card .fee-items{font-size:0.85rem;color:var(--muted);margin-bottom:0.4rem}
+.fee-card .fee-amt{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--rose-deep);font-weight:600}
+.fee-card .fee-label{font-size:0.75rem;color:var(--muted);margin-top:0.2rem}
+.best-tag{display:inline-block;background:var(--rose-deep);color:#fff;font-size:0.68rem;padding:0.2rem 0.6rem;border-radius:20px;margin-bottom:0.5rem}
+
+/* ORDER */
+.order-wrap{padding:2rem 2rem 3rem;max-width:720px;margin:0 auto}
+.order-box{background:#fff;border:1px solid var(--border);border-radius:20px;padding:2.5rem}
+.form-title{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--rose-deep);margin-bottom:0.4rem}
+.form-sub{color:var(--muted);font-size:0.88rem;margin-bottom:1.8rem;line-height:1.6}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1rem}
+.form-group label{font-size:0.84rem;font-weight:500;color:var(--text)}
+.form-group input,.form-group select,.form-group textarea{border:1.5px solid var(--border);border-radius:10px;padding:0.65rem 0.9rem;font-family:'DM Sans',sans-serif;font-size:0.92rem;color:var(--text);background:var(--cream);outline:none;transition:border-color 0.2s;width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--rose-dark);background:#fff}
+.form-group textarea{resize:vertical;min-height:110px;line-height:1.5}
+.fee-summary{background:var(--warm);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem;font-size:0.9rem}
+.fee-row{display:flex;justify-content:space-between;padding:0.3rem 0;color:var(--muted)}
+.fee-row.total{font-weight:500;color:var(--text);border-top:1px solid var(--border);margin-top:0.4rem;padding-top:0.6rem;font-size:0.95rem}
+.fee-row .amt{color:var(--rose-dark);font-weight:500}
+.submit-btn{width:100%;background:var(--rose-deep);color:#fff;border:none;padding:0.85rem;border-radius:12px;font-size:1rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;margin-top:0.5rem}
+.submit-btn:hover{background:var(--rose-dark)}
+.wa-btn{width:100%;background:#25D366;color:#fff;border:none;padding:0.85rem;border-radius:12px;font-size:1rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;margin-top:0.75rem;display:flex;align-items:center;justify-content:center;gap:0.5rem}
+.wa-btn:hover{background:#1ebe5d}
+.form-note{text-align:center;font-size:0.8rem;color:var(--muted);margin-top:0.75rem}
+.success-msg{display:none;text-align:center;padding:2rem}
+.success-icon{font-size:3rem;margin-bottom:1rem}
+.success-msg h3{font-family:'Playfair Display',serif;color:var(--rose-deep);font-size:1.5rem;margin-bottom:0.5rem}
+.success-msg p{color:var(--muted);margin-bottom:0.3rem}
+.wa-link{display:inline-block;margin-top:1rem;background:#25D366;color:#fff;padding:0.6rem 1.5rem;border-radius:40px;text-decoration:none;font-weight:500;font-size:0.9rem}
+
+/* FOOTER */
+footer{background:var(--rose-deep);color:rgba(255,255,255,0.85);text-align:center;padding:2.5rem 2rem;font-size:0.88rem}
+footer strong{color:#fff;font-family:'Playfair Display',serif;font-size:1.3rem}
+footer a{color:#f4b8c8;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;max-width:800px;margin:1.5rem auto 0;text-align:left}
+.footer-col h4{color:#fff;font-size:0.85rem;font-weight:600;margin-bottom:0.6rem;letter-spacing:0.5px}
+.footer-col p,.footer-col a{display:block;color:rgba(255,255,255,0.7);font-size:0.82rem;margin-bottom:0.3rem;text-decoration:none}
+.footer-col a:hover{color:#f4b8c8}
+.footer-bottom{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.15);font-size:0.78rem;opacity:0.6}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(42,26,31,0.55);z-index:200;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:20px;padding:2rem;max-width:460px;width:100%;position:relative;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--muted)}
+.modal h3{font-family:'Playfair Display',serif;color:var(--rose-deep);font-size:1.2rem;margin-bottom:0.3rem}
+.modal-price{color:var(--rose-dark);font-size:1.05rem;font-weight:500;margin-bottom:0.3rem}
+.modal-meta{font-size:0.82rem;color:var(--muted);margin-bottom:1rem}
+.modal-link{display:inline-block;font-size:0.85rem;color:var(--rose-dark);font-weight:500;margin-bottom:1rem;text-decoration:none}
+.modal-link:hover{text-decoration:underline}
+
+/* MOBILE MENU */
+.mobile-menu{display:none;background:var(--cream);border-top:1px solid var(--border);padding:1rem 2rem}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:0.6rem 0;color:var(--text);text-decoration:none;font-weight:500;border-bottom:1px solid var(--border);font-size:0.95rem}
+.mobile-menu a:last-child{border-bottom:none}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-wa{display:none}
+  .nav-mobile-toggle{display:block}
+  .form-row{grid-template-columns:1fr}
+  .fee-grid{grid-template-columns:1fr}
+  .hero{padding:3rem 1.5rem}
+  .dept-section,.fee-wrap,.order-wrap{padding-left:1rem;padding-right:1rem}
+  .products-inner{padding:0 1rem}
+  .footer-grid{grid-template-columns:1fr;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">K</div>
+    Kaks<span>-Boutique</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#fees">Fees</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a class="nav-wa" href="https://wa.me/67575757979" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.527 5.845L.057 23.985l6.304-1.654A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.372l-.36-.214-3.733.979.996-3.638-.234-.374A9.818 9.818 0 1112 21.818z"/></svg>
+      WhatsApp
+    </a>
+    <button class="nav-cta" onclick="scrollToOrder()">Order Now</button>
+    <button class="nav-mobile-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#shop" onclick="toggleMenu()">🛍️ Shop</a>
+  <a href="#fees" onclick="toggleMenu()">💰 Service Fees</a>
+  <a href="#order" onclick="toggleMenu()">📝 Place Order</a>
+  <a href="https://wa.me/67575757979" target="_blank">💬 WhatsApp Us</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-logo-wrap">
+    <div class="hero-logo">
+      <div class="hero-logo-circle">K</div>
+      <div class="hero-logo-text">Kaks<span>-Boutique</span></div>
+    </div>
+  </div>
+  <div class="hero-tag">✦ PNG's Online Fashion Order Service</div>
+  <h1>Shop Global,<br><em>Delivered</em> in PNG</h1>
+  <p>We order from Shein & Lazada on your behalf — Women's, Men's, Kids, Accessories and more — all priced in PGK and delivered to you in Papua New Guinea.</p>
+  <div class="source-badges">
+    <div class="source-badge">🛍️ Shein</div>
+    <div class="source-badge">🟠 Lazada</div>
+    <div class="source-badge">🇵🇬 Delivered in PNG</div>
+    <div class="source-badge">💰 Priced in PGK</div>
+  </div>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#shop">Browse Departments</a>
+    <a class="btn-outline" href="#order">Place an Order</a>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-section">
+  <div class="how-inner">
+    <h2>How It Works</h2>
+    <p>Shopping from Shein & Lazada in PNG has never been easier</p>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-icon">👀</div>
+        <h3>1. Browse</h3>
+        <p>Look through our departments or find items on Shein or Lazada yourself</p>
+      </div>
+      <div class="how-step">
+        <div class="how-icon">📝</div>
+        <h3>2. Order</h3>
+        <p>Fill out our order form or message us on WhatsApp with what you want</p>
+      </div>
+      <div class="how-step">
+        <div class="how-icon">💬</div>
+        <h3>3. Confirm</h3>
+        <p>We WhatsApp you with the total price in PGK and confirm your order</p>
+      </div>
+      <div class="how-step">
+        <div class="how-icon">📦</div>
+        <h3>4. Receive</h3>
+        <p>We handle the ordering and delivery — your items arrive in PNG</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEPARTMENTS -->
+<div class="dept-section" id="shop">
+  <div class="section-head">
+    <h2>All Departments</h2>
+    <p>Select a category to browse popular items — or jump straight to the order form below</p>
+  </div>
+  <div class="dept-grid">
+    <div class="dept-card active" onclick="selectDept(this,'women')">
+      <div class="dept-active-badge">Viewing</div>
+      <span class="dept-icon">👗</span>
+      <h3>Women's Wear</h3>
+      <p>Dresses, tops, sets & more</p>
+    </div>
+    <div class="dept-card" onclick="selectDept(this,'men')">
+      <div class="dept-active-badge">Viewing</div>
+      <span class="dept-icon">👔</span>
+      <h3>Men's Wear</h3>
+      <p>Shirts, shorts, polos & more</p>
+    </div>
+    <div class="dept-card" onclick="selectDept(this,'kids')">
+      <div class="dept-active-badge">Viewing</div>
+      <span class="dept-icon">🧒</span>
+      <h3>Kids' Wear</h3>
+      <p>Boys, girls & baby clothing</p>
+    </div>
+    <div class="dept-card" onclick="selectDept(this,'accessories')">
+      <div class="dept-active-badge">Viewing</div>
+      <span class="dept-icon">👜</span>
+      <h3>Accessories</h3>
+      <p>Bags, jewellery, belts & more</p>
+    </div>
+    <div class="dept-card" onclick="selectDept(this,'shoes')">
+      <div class="dept-active-badge">Viewing</div>
+      <span class="dept-icon">👟</span>
+      <h3>Shoes</h3>
+      <p>Sneakers, heels, sandals</p>
+    </div>
+    <div class="dept-card" onclick="selectDept(this,'beauty')">
+      <div class="dept-active-badge">Viewing</div>
+      <span class="dept-icon">💄</span>
+      <h3>Beauty & Care</h3>
+      <p>Skincare, makeup & hair</p>
+    </div>
+    <div class="dept-card" onclick="selectDept(this,'home')">
+      <div class="dept-active-badge">Viewing</div>
+      <span class="dept-icon">🏠</span>
+      <h3>Home & Living</h3>
+      <p>Décor, kitchenware & more</p>
+    </div>
+    <div class="dept-card" onclick="selectDept(this,'electronics')">
+      <div class="dept-active-badge">Viewing</div>
+      <span class="dept-icon">📱</span>
+      <h3>Electronics</h3>
+      <p>Gadgets, cables & accessories</p>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products-section" id="products-section">
+  <div class="products-inner">
+    <div class="prod-header">
+      <h3 id="prod-title">👗 Women's Wear</h3>
+      <div class="prod-filters" id="prod-filters"></div>
+    </div>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+</div>
+
+<!-- SERVICE FEES -->
+<div class="fee-wrap" id="fees">
+  <div class="section-head">
+    <h2>Service Fees</h2>
+    <p>A flat service fee covers sourcing, handling & coordination — added on top of item prices</p>
+  </div>
+  <div class="fee-box">
+    <h3>🛍️ Our fee structure</h3>
+    <p>The more you order, the better value. Item prices are confirmed with you before payment.</p>
+    <div class="fee-grid">
+      <div class="fee-card">
+        <div class="fee-items">1 – 3 items</div>
+        <div class="fee-amt">K50</div>
+        <div class="fee-label">service fee</div>
+      </div>
+      <div class="fee-card best">
+        <div class="best-tag">Most popular</div>
+        <div class="fee-items">4 – 10 items</div>
+        <div class="fee-amt">K100</div>
+        <div class="fee-label">service fee</div>
+      </div>
+      <div class="fee-card">
+        <div class="fee-items">11 – 20 items</div>
+        <div class="fee-amt">K150</div>
+        <div class="fee-label">service fee</div>
+      </div>
+    </div>
+    <p style="margin-top:1.2rem;font-size:0.82rem;color:var(--muted)">* Service fee is added on top of item prices. All prices confirmed via WhatsApp in PGK before any payment is made. We source from Shein and Lazada.</p>
+  </div>
+</div>
+
+<!-- ORDER FORM -->
+<div class="order-wrap" id="order">
+  <div class="section-head">
+    <h2>Place Your Order</h2>
+    <p>Tell us what you want — from Shein, Lazada, or both — and we'll handle the rest</p>
+  </div>
+  <div class="order-box">
+    <div id="order-form-wrap">
+      <p class="form-title">Order Form</p>
+      <p class="form-sub">You can order from Shein and Lazada in the same request. Paste product links or describe what you want. All prices will be confirmed in PGK via WhatsApp before payment.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="f-name" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp *</label>
+          <input type="tel" id="f-phone" placeholder="+675 XXXX XXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="f-email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Delivery Location *</label>
+        <input type="text" id="f-location" placeholder="e.g. Port Moresby, Lae, Goroka, Mt Hagen...">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Department / Category *</label>
+          <select id="f-dept">
+            <option value="">Select a category</option>
+            <option>Women's Wear</option>
+            <option>Men's Wear</option>
+            <option>Kids' Wear</option>
+            <option>Accessories</option>
+            <option>Shoes</option>
+            <option>Beauty & Care</option>
+            <option>Home & Living</option>
+            <option>Electronics</option>
+            <option>Mixed / Multiple Categories</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Source *</label>
+          <select id="f-source">
+            <option value="">Where should we order from?</option>
+            <option>Shein</option>
+            <option>Lazada</option>
+            <option>Both Shein & Lazada</option>
+            <option>I'm not sure — you decide</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Size (if clothing)</label>
+          <select id="f-size">
+            <option value="">Select size</option>
+            <option>XS</option><option>S</option><option>M</option><option>L</option>
+            <option>XL</option><option>XXL</option><option>3XL</option>
+            <option>Multiple sizes</option><option>N/A</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Total Quantity *</label>
+          <input type="number" id="f-qty" placeholder="1" min="1" max="20" value="1" oninput="updateFee()">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Item Details *</label>
+        <textarea id="f-notes" placeholder="Describe what you want OR paste Shein/Lazada product links here. Include item name, colour, and size per item if ordering multiple things.
+
+Example:
+1x Floral wrap dress (S, pink) — shein.com/product/...
+2x White polo shirt (M) — lazada.com.pg/product/...
+1x Kids denim jacket (age 5-6, blue)"></textarea>
+      </div>
+
+      <!-- LIVE FEE CALCULATOR -->
+      <div class="fee-summary">
+        <div class="fee-row"><span>Total items</span><span class="amt" id="sum-qty">1 item</span></div>
+        <div class="fee-row"><span>Service fee</span><span class="amt" id="sum-fee">K 50.00</span></div>
+        <div class="fee-row total"><span>Estimated fee (excl. item prices)</span><span class="amt" id="sum-total">K 50.00</span></div>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:0.5rem">Item prices will be confirmed with you via WhatsApp before any payment is made.</p>
+      </div>
+
+      <button class="submit-btn" onclick="submitOrder()">Submit My Order →</button>
+      <button class="wa-btn" onclick="sendWhatsApp()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.527 5.845L.057 23.985l6.304-1.654A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.372l-.36-.214-3.733.979.996-3.638-.234-.374A9.818 9.818 0 1112 21.818z"/></svg>
+        Send Order via WhatsApp Instead
+      </button>
+      <p class="form-note">🔒 Your details are private. We'll confirm your order within 24 hours via WhatsApp.</p>
+    </div>
+
+    <div class="success-msg" id="success-msg">
+      <div class="success-icon">🎀</div>
+      <h3>Order Received!</h3>
+      <p>Thank you! We'll WhatsApp you at <strong>+675 75757979</strong> within 24 hours.</p>
+      <p style="font-size:0.85rem;margin-top:0.4rem">We'll confirm your item prices in PGK and arrange payment before ordering anything.</p>
+      <a class="wa-link" href="https://wa.me/67575757979" target="_blank">
+        💬 Chat on WhatsApp now
+      </a>
+      <br>
+      <button class="btn-outline" style="margin-top:1.2rem" onclick="resetForm()">Place Another Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <strong>Kaks-Boutique</strong>
+  <p style="margin-top:0.4rem;opacity:0.8">Your PNG Shopping Agent · Shein & Lazada · Priced in PGK</p>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <a href="https://wa.me/67575757979" target="_blank">💬 WhatsApp: +675 75757979</a>
+      <p>📍 Papua New Guinea</p>
+      <p>⏰ Response within 24 hours</p>
+    </div>
+    <div class="footer-col">
+      <h4>Departments</h4>
+      <a href="#shop" onclick="selectDeptById('women')">Women's Wear</a>
+      <a href="#shop" onclick="selectDeptById('men')">Men's Wear</a>
+      <a href="#shop" onclick="selectDeptById('kids')">Kids' Wear</a>
+      <a href="#shop" onclick="selectDeptById('accessories')">Accessories</a>
+    </div>
+    <div class="footer-col">
+      <h4>More Departments</h4>
+      <a href="#shop" onclick="selectDeptById('shoes')">Shoes</a>
+      <a href="#shop" onclick="selectDeptById('beauty')">Beauty & Care</a>
+      <a href="#shop" onclick="selectDeptById('home')">Home & Living</a>
+      <a href="#shop" onclick="selectDeptById('electronics')">Electronics</a>
+    </div>
+    <div class="footer-col">
+      <h4>Service Fees</h4>
+      <p>1–3 items: K50</p>
+      <p>4–10 items: K100</p>
+      <p>11–20 items: K150</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Kaks-Boutique · All rights reserved · Papua New Guinea
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')" aria-label="Close">✕</button>
+    <p style="font-size:3rem;text-align:center;margin-bottom:0.5rem" id="modal-emoji"></p>
+    <h3 id="modal-name"></h3>
+    <p class="modal-price" id="modal-price"></p>
+    <p class="modal-meta" id="modal-meta"></p>
+    <a class="modal-link" id="modal-link" href="#" target="_blank" style="display:none">🔗 View on Shein / Lazada →</a>
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1.2rem">Want this item? Jump to the order form and we'll get it for you!</p>
+    <button class="submit-btn" onclick="orderFromModal()">Order This Item →</button>
+  </div>
+</div>
+
+<script>
+const RATE = 3.95;
+const WA = '67575757979';
+
+const allProducts = {
+  women:[
+    {id:'w1',name:'Floral Wrap Midi Dress',emoji:'👗',usd:18.99,badge:'New In',source:'Shein',sizes:'XS-3XL',sub:'dresses',link:''},
+    {id:'w2',name:'Satin Ruffle Blouse',emoji:'👚',usd:12.50,badge:'Popular',source:'Shein',sizes:'S-XXL',sub:'tops',link:''},
+    {id:'w3',name:'Linen Co-ord Set',emoji:'🩱',usd:24.99,badge:'Trending',source:'Lazada',sizes:'XS-XL',sub:'sets',link:''},
+    {id:'w4',name:'Boho Maxi Dress',emoji:'👘',usd:22.00,badge:'Best Seller',source:'Shein',sizes:'XS-3XL',sub:'dresses',link:''},
+    {id:'w5',name:'Printed Kimono Top',emoji:'🌸',usd:11.50,badge:null,source:'Shein',sizes:'S-XL',sub:'tops',link:''},
+    {id:'w6',name:'High-Waist Wide Leg Pants',emoji:'👖',usd:19.99,badge:'Trending',source:'Lazada',sizes:'XS-XXL',sub:'bottoms',link:''},
+  ],
+  men:[
+    {id:'m1',name:'Slim-Fit Polo Shirt',emoji:'👕',usd:14.99,badge:'Popular',source:'Shein',sizes:'S-3XL',sub:'shirts',link:''},
+    {id:'m2',name:'Cargo Shorts',emoji:'🩳',usd:17.50,badge:'New In',source:'Lazada',sizes:'S-XXL',sub:'bottoms',link:''},
+    {id:'m3',name:'Classic Oxford Shirt',emoji:'👔',usd:19.99,badge:null,source:'Lazada',sizes:'S-3XL',sub:'shirts',link:''},
+    {id:'m4',name:'Graphic Streetwear Tee',emoji:'🖤',usd:10.99,badge:'Trending',source:'Shein',sizes:'XS-XXL',sub:'shirts',link:''},
+    {id:'m5',name:'Jogger Track Pants',emoji:'🏃',usd:16.50,badge:null,source:'Shein',sizes:'S-XXL',sub:'bottoms',link:''},
+    {id:'m6',name:'Lightweight Jacket',emoji:'🧥',usd:28.99,badge:'New In',source:'Lazada',sizes:'S-XXL',sub:'outerwear',link:''},
+  ],
+  kids:[
+    {id:'k1',name:'Girls Floral Sundress',emoji:'🌷',usd:11.99,badge:'Cute!',source:'Shein',sizes:'2-12yr',sub:'girls',link:''},
+    {id:'k2',name:'Boys Denim Jacket',emoji:'🧒',usd:14.50,badge:'New In',source:'Lazada',sizes:'3-14yr',sub:'boys',link:''},
+    {id:'k3',name:'Baby Romper Set',emoji:'👶',usd:9.99,badge:'Adorable',source:'Shein',sizes:'0-24m',sub:'baby',link:''},
+    {id:'k4',name:'Kids Sports Set',emoji:'⚽',usd:12.99,badge:'Popular',source:'Lazada',sizes:'4-12yr',sub:'boys',link:''},
+    {id:'k5',name:'Girls Party Dress',emoji:'🎀',usd:16.99,badge:null,source:'Shein',sizes:'3-12yr',sub:'girls',link:''},
+    {id:'k6',name:'Toddler Sneakers',emoji:'👟',usd:13.50,badge:'New In',source:'Lazada',sizes:'6m-5yr',sub:'baby',link:''},
+  ],
+  accessories:[
+    {id:'a1',name:'Crossbody Mini Bag',emoji:'👜',usd:14.99,badge:null,source:'Shein',sizes:'One Size',sub:'bags',link:''},
+    {id:'a2',name:'Straw Beach Bag',emoji:'🧺',usd:19.99,badge:'New In',source:'Lazada',sizes:'One Size',sub:'bags',link:''},
+    {id:'a3',name:'Gold Hoop Earrings Set',emoji:'💛',usd:8.50,badge:'Popular',source:'Shein',sizes:'One Size',sub:'jewellery',link:''},
+    {id:'a4',name:'Woven Leather Belt',emoji:'🪢',usd:11.99,badge:null,source:'Lazada',sizes:'S/M/L',sub:'belts',link:''},
+    {id:'a5',name:'Oversized Sunglasses',emoji:'🕶️',usd:9.99,badge:'Trending',source:'Shein',sizes:'One Size',sub:'eyewear',link:''},
+    {id:'a6',name:'Layered Necklace Set',emoji:'📿',usd:12.50,badge:'New In',source:'Shein',sizes:'One Size',sub:'jewellery',link:''},
+  ],
+  shoes:[
+    {id:'s1',name:'Block Heel Mules',emoji:'👠',usd:22.99,badge:'Trending',source:'Shein',sizes:'35-42',sub:'heels',link:''},
+    {id:'s2',name:'White Chunky Sneakers',emoji:'👟',usd:29.99,badge:'Popular',source:'Lazada',sizes:'36-44',sub:'sneakers',link:''},
+    {id:'s3',name:'Strappy Flat Sandals',emoji:'🩴',usd:14.99,badge:null,source:'Shein',sizes:'35-42',sub:'sandals',link:''},
+    {id:'s4',name:"Men's Loafers",emoji:'🥿',usd:27.50,badge:'New In',source:'Lazada',sizes:'39-46',sub:'formal',link:''},
+    {id:'s5',name:'Kids School Shoes',emoji:'🎓',usd:16.99,badge:null,source:'Lazada',sizes:'28-38',sub:'kids',link:''},
+    {id:'s6',name:'Platform Boots',emoji:'🥾',usd:34.99,badge:'Trending',source:'Shein',sizes:'35-42',sub:'boots',link:''},
+  ],
+  beauty:[
+    {id:'b1',name:'Korean Skincare Set',emoji:'🧴',usd:19.99,badge:'Popular',source:'Lazada',sizes:'One Size',sub:'skincare',link:''},
+    {id:'b2',name:'Lip Gloss Collection',emoji:'💄',usd:12.50,badge:'Trending',source:'Shein',sizes:'One Size',sub:'makeup',link:''},
+    {id:'b3',name:'Hair Growth Oil',emoji:'💆',usd:14.99,badge:'New In',source:'Lazada',sizes:'One Size',sub:'hair',link:''},
+    {id:'b4',name:'Eyeshadow Palette',emoji:'🎨',usd:16.99,badge:'Best Seller',source:'Shein',sizes:'One Size',sub:'makeup',link:''},
+    {id:'b5',name:'Perfume Set',emoji:'🌹',usd:24.99,badge:null,source:'Lazada',sizes:'One Size',sub:'fragrance',link:''},
+    {id:'b6',name:'Silk Hair Scrunchies',emoji:'🎀',usd:7.99,badge:'Cute!',source:'Shein',sizes:'One Size',sub:'hair',link:''},
+  ],
+  home:[
+    {id:'h1',name:'Aesthetic Throw Pillow',emoji:'🛋️',usd:12.99,badge:'New In',source:'Lazada',sizes:'One Size',sub:'décor',link:''},
+    {id:'h2',name:'Kitchen Organiser Set',emoji:'🍳',usd:18.50,badge:'Popular',source:'Lazada',sizes:'One Size',sub:'kitchen',link:''},
+    {id:'h3',name:'LED Fairy Lights',emoji:'✨',usd:9.99,badge:'Trending',source:'Shein',sizes:'One Size',sub:'décor',link:''},
+    {id:'h4',name:'Scented Candle Set',emoji:'🕯️',usd:14.99,badge:null,source:'Lazada',sizes:'One Size',sub:'décor',link:''},
+    {id:'h5',name:'Bedding Sheet Set',emoji:'🛏️',usd:29.99,badge:'Best Seller',source:'Lazada',sizes:'Queen/King',sub:'bedding',link:''},
+    {id:'h6',name:'Rattan Basket Set',emoji:'🧺',usd:16.99,badge:'New In',source:'Lazada',sizes:'One Size',sub:'storage',link:''},
+  ],
+  electronics:[
+    {id:'e1',name:'Wireless Earbuds',emoji:'🎧',usd:24.99,badge:'Popular',source:'Lazada',sizes:'One Size',sub:'audio',link:''},
+    {id:'e2',name:'Phone Case Collection',emoji:'📱',usd:8.99,badge:'New In',source:'Shein',sizes:'Multiple',sub:'phone',link:''},
+    {id:'e3',name:'USB-C Fast Charger',emoji:'🔌',usd:12.50,badge:null,source:'Lazada',sizes:'One Size',sub:'charging',link:''},
+    {id:'e4',name:'Portable Power Bank',emoji:'🔋',usd:19.99,badge:'Best Seller',source:'Lazada',sizes:'One Size',sub:'charging',link:''},
+    {id:'e5',name:'Smartwatch',emoji:'⌚',usd:34.99,badge:'Trending',source:'Lazada',sizes:'One Size',sub:'wearables',link:''},
+    {id:'e6',name:'Ring Light (Mini)',emoji:'💡',usd:16.99,badge:'New In',source:'Lazada',sizes:'One Size',sub:'photo',link:''},
+  ]
+};
+
+const deptMeta = {
+  women:{label:'👗 Women\'s Wear',subs:['All','dresses','tops','sets','bottoms']},
+  men:{label:'👔 Men\'s Wear',subs:['All','shirts','bottoms','outerwear']},
+  kids:{label:'🧒 Kids\' Wear',subs:['All','girls','boys','baby']},
+  accessories:{label:'👜 Accessories',subs:['All','bags','jewellery','belts','eyewear']},
+  shoes:{label:'👟 Shoes',subs:['All','heels','sneakers','sandals','formal','kids','boots']},
+  beauty:{label:'💄 Beauty & Care',subs:['All','skincare','makeup','hair','fragrance']},
+  home:{label:'🏠 Home & Living',subs:['All','décor','kitchen','bedding','storage']},
+  electronics:{label:'📱 Electronics',subs:['All','audio','phone','charging','wearables','photo']},
+};
+
+const deptBg = {
+  women:'#fdf0f4',men:'#edf3fd',kids:'#f0fdf4',accessories:'#fdf5ec',
+  shoes:'#fdf0fb',beauty:'#fef5f8',home:'#f0fbf9',electronics:'#f0f3fd'
+};
+
+let activeDept = 'women';
+let activeSub = 'All';
+let currentModal = null;
+const deptCards = {};
+
+function pgk(usd){ return (usd * RATE).toFixed(2); }
+function getServiceFee(qty){ if(qty<=3)return 50; if(qty<=10)return 100; return 150; }
+
+function selectDept(el, dept){
+  document.querySelectorAll('.dept-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  activeDept = dept;
+  activeSub = 'All';
+  renderProducts();
+  document.getElementById('products-section').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function selectDeptById(dept){
+  const cards = document.querySelectorAll('.dept-card');
+  const depts = ['women','men','kids','accessories','shoes','beauty','home','electronics'];
+  const idx = depts.indexOf(dept);
+  if(idx !== -1) selectDept(cards[idx], dept);
+}
+
+function renderProducts(){
+  const meta = deptMeta[activeDept];
+  document.getElementById('prod-title').textContent = meta.label;
+  const filtersEl = document.getElementById('prod-filters');
+  filtersEl.innerHTML = meta.subs.map(s=>`<div class="filter-pill${s===activeSub?' active':''}" onclick="filterSub(this,'${s}')">${s.charAt(0).toUpperCase()+s.slice(1)}</div>`).join('');
+  const prods = allProducts[activeDept].filter(p=> activeSub==='All' || p.sub===activeSub);
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = prods.map(p=>`
+    <div class="product-card" onclick="openModal('${p.id}')">
+      <div class="product-img" style="background:${deptBg[activeDept]||'#fdf7f2'}">
+        ${p.badge?`<div class="product-badge">${p.badge}</div>`:''}
+        <div class="source-tag source-${p.source.toLowerCase().split(' ')[0]}">${p.source}</div>
+        <span>${p.emoji}</span>
+      </div>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p class="price">PGK ${pgk(p.usd)} <span class="price-usd">(~$${p.usd.toFixed(2)})</span></p>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.2rem">Sizes: ${p.sizes}</p>
+        ${p.link?`<a class="view-link" href="${p.link}" target="_blank" onclick="event.stopPropagation()">🔗 View on ${p.source}</a>`:''}
+        <button class="order-btn">Order This →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterSub(el, sub){
+  activeSub = sub;
+  document.querySelectorAll('.filter-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts();
+}
+
+function openModal(id){
+  let p, dept;
+  for(const [d, arr] of Object.entries(allProducts)){
+    const found = arr.find(x=>x.id===id);
+    if(found){ p=found; dept=d; break; }
+  }
+  currentModal = p;
+  document.getElementById('modal-emoji').textContent = p.emoji;
+  document.getElementById('modal-name').textContent = p.name;
+  document.getElementById('modal-price').textContent = `PGK ${pgk(p.usd)} (~$${p.usd.toFixed(2)} USD)`;
+  document.getElementById('modal-meta').textContent = `Source: ${p.source} · Sizes: ${p.sizes}`;
+  const linkEl = document.getElementById('modal-link');
+  if(p.link){ linkEl.href=p.link; linkEl.style.display='inline-block'; }
+  else { linkEl.style.display='none'; }
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e){ if(e.target.id==='modal') document.getElementById('modal').classList.remove('open'); }
+
+function orderFromModal(){
+  document.getElementById('modal').classList.remove('open');
+  if(currentModal){
+    document.getElementById('f-notes').value = `Item: ${currentModal.name}\nSource: ${currentModal.source}\nSize: \nColour: `;
+    document.getElementById('f-source').value = currentModal.source;
+  }
+  scrollToOrder();
+}
+
+function scrollToOrder(){ document.getElementById('order').scrollIntoView({behavior:'smooth'}); }
+
+function updateFee(){
+  const qty = parseInt(document.getElementById('f-qty').value) || 1;
+  const fee = getServiceFee(qty);
+  document.getElementById('sum-qty').textContent = qty + (qty===1?' item':' items');
+  document.getElementById('sum-fee').textContent = 'K ' + fee.toFixed(2);
+  document.getElementById('sum-total').textContent = 'K ' + fee.toFixed(2);
+}
+
+function buildMsg(){
+  const g = id => document.getElementById(id).value.trim();
+  const qty = g('f-qty') || '1';
+  const fee = getServiceFee(parseInt(qty));
+  return `Hello Kaks-Boutique! 🛍️\n\n*New Order*\n👤 Name: ${g('f-name')||'N/A'}\n📞 Phone: ${g('f-phone')||'N/A'}\n📍 Location: ${g('f-location')||'N/A'}\n\n📦 Category: ${g('f-dept')||'N/A'}\n🛒 Source: ${g('f-source')||'N/A'}\n📏 Size: ${g('f-size')||'N/A'}\n🔢 Quantity: ${qty}\n💰 Service Fee: K${fee}.00\n\n📝 Items:\n${g('f-notes')||'N/A'}\n\nPlease confirm my order. Thank you!`;
+}
+
+function sendWhatsApp(){
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(buildMsg())}`, '_blank');
+}
+
+function submitOrder(){
+  const req = ['f-name','f-phone','f-location','f-dept','f-source','f-notes'];
+  if(req.some(id=>!document.getElementById(id).value.trim())){
+    alert('Please fill in all required fields marked with *');
+    return;
+  }
+  document.getElementById('order-form-wrap').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'block';
+}
+
+function resetForm(){
+  ['f-name','f-phone','f-email','f-location','f-notes'].forEach(id=>document.getElementById(id).value='');
+  ['f-dept','f-source','f-size'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-qty').value = '1';
+  updateFee();
+  document.getElementById('order-form-wrap').style.display = 'block';
+  document.getElementById('success-msg').style.display = 'none';
+}
+
+function toggleMenu(){
+  const m = document.getElementById('mobile-menu');
+  m.classList.toggle('open');
+}
+
+renderProducts();
+updateFee();
+</script>
+</body>
+</html>
